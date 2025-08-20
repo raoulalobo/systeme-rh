@@ -1,0 +1,249 @@
+// Schéma Prisma pour le système de gestion RH/Paie
+// Gestion des pointages, congés, utilisateurs et reporting
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Énumération des rôles utilisateurs (RBAC)
+enum Role {
+  EMPLOYE      // Employé standard
+  MANAGER      // Manager d'équipe
+  ADMIN_RH     // Administrateur RH
+  ADMIN        // Administrateur système
+}
+
+// Énumération des lieux de travail
+enum LieuTravail {
+  BUREAU       // Travail au bureau
+  MER          // Travail en mer
+}
+
+// Énumération des types de journée
+enum TypeJournee {
+  NORMALE      // Journée normale
+  FORMATION    // Journée de formation
+  CHANTIER     // Journée de chantier
+}
+
+// Énumération des types de mission
+enum TypeMission {
+  STANDARD     // Mission standard
+  LOCAL        // Mission locale
+  ETRANGER     // Mission à l'étranger
+}
+
+// Énumération des statuts de pointage
+enum StatutPointage {
+  EN_COURS     // Pointage en cours
+  CLOTURE      // Pointage clôturé
+  VALIDE       // Pointage validé par manager
+  REJETE       // Pointage rejeté
+}
+
+// Énumération des statuts de demande de congé
+enum StatutConge {
+  EN_ATTENTE   // En attente de validation manager
+  VALIDE_MANAGER // Validé par le manager
+  VALIDE_RH    // Validé par AdminRH
+  REJETE       // Rejeté
+  ANNULE       // Annulé par l'employé
+}
+
+// Modèle Utilisateur avec authentification NextAuth
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  nom           String
+  prenom        String
+  matricule     String    @unique  // Matricule employé
+  role          Role      @default(EMPLOYE)
+  managerId     String?   // ID du manager (si employé)
+  manager       User?     @relation("ManagerEmployes", fields: [managerId], references: [id])
+  employes      User[]    @relation("ManagerEmployes")
+  
+  // Champs NextAuth.js
+  name          String?
+  image         String?
+  password      String?   // Mot de passe haché
+  emailVerified DateTime?
+  accounts      Account[]
+  sessions      Session[]
+  
+  // Relations avec les autres entités
+  pointages     Pointage[]
+  conges        Conge[]
+  validationsConge Conge[] @relation("ValidateurConge")
+  pointagesValides Pointage[] @relation("ValidateurPointage")
+  provisionsConges ProvisionConge[]
+  documents     DocumentRH[]
+  
+  // Métadonnées
+  dateEmbauche  DateTime
+  dateNaissance DateTime?
+  telephone     String?
+  adresse       String?
+  poste         String?
+  salaire       Decimal?  @db.Decimal(10, 2)
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("users")
+}
+
+// Modèle Pointage pour gestion du temps de travail
+model Pointage {
+  id            String         @id @default(cuid())
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Informations de base du pointage
+  date          DateTime       @db.Date
+  heureDebut    DateTime
+  heureFin      DateTime?
+  statut        StatutPointage @default(EN_COURS)
+  
+  // Caractéristiques du travail
+  lieuTravail   LieuTravail
+  typeJournee   TypeJournee
+  typeMission   TypeMission
+  description   String?        // Description optionnelle de la journée
+  
+  // Calculs automatiques
+  dureeMinutes  Int?           // Durée totale en minutes
+  heuresNormales Decimal?      @db.Decimal(4, 2) // Heures normales (max 10h)
+  heuresSupplementaires Decimal? @db.Decimal(4, 2) // Heures sup (>10h)
+  heuresRecuperation Decimal?  @db.Decimal(4, 2) // Heures de récupération (spécial mer)
+  retard        Boolean        @default(false)    // Retard si arrivée après 08h00
+  
+  // Validation
+  valideParManagerId String?
+  valideParManager   User?     @relation("ValidateurPointage", fields: [valideParManagerId], references: [id])
+  dateValidation     DateTime?
+  commentaireValidation String?
+  
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  
+  @@unique([userId, date]) // Un seul pointage par jour et par utilisateur
+  @@map("pointages")
+}
+
+// Modèle Congé pour gestion des demandes de congés
+model Conge {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Informations du congé
+  typeConge     String      // Type de congé (CP, RTT, Maladie, etc.)
+  dateDebut     DateTime    @db.Date
+  dateFin       DateTime    @db.Date
+  nbJours       Int         // Nombre de jours de congé
+  motif         String?     // Motif/commentaire
+  
+  // Workflow de validation
+  statut        StatutConge @default(EN_ATTENTE)
+  
+  // Validation Manager
+  valideParManagerId String?
+  valideParManager   User?   @relation("ValidateurConge", fields: [valideParManagerId], references: [id])
+  dateValidationManager DateTime?
+  commentaireManager String?
+  
+  // Validation RH
+  valideParRHId String?
+  dateValidationRH DateTime?
+  commentaireRH String?
+  
+  // Métadonnées
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  @@map("conges")
+}
+
+// Modèle pour calcul des provisions de congés
+model ProvisionConge {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  annee         Int      // Année de référence
+  joursAcquis   Decimal  @db.Decimal(5, 2) // Jours acquis dans l'année
+  joursPris     Decimal  @db.Decimal(5, 2) // Jours pris
+  joursRestants Decimal  @db.Decimal(5, 2) // Jours restants
+  provisionEuros Decimal @db.Decimal(10, 2) // Provision en euros
+  
+  dateCalcul    DateTime @default(now())
+  
+  @@unique([userId, annee])
+  @@map("provisions_conges")
+}
+
+// Modèle pour archivage des documents RH
+model DocumentRH {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  typeDocument  String   // Type de document (bulletin, contrat, etc.)
+  nomFichier    String   // Nom du fichier
+  cheminFichier String   // Chemin vers le fichier
+  tailleFichier Int      // Taille en bytes
+  mimeType      String   // Type MIME
+  
+  description   String?  // Description du document
+  dateDocument  DateTime // Date du document (ex: mois du bulletin)
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  @@map("documents_rh")
+}
+
+// Modèles NextAuth.js pour authentification
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verificationtokens")
+}
