@@ -277,7 +277,7 @@ async function analyserPerformanceManagers(userId: string, userRole: string, equ
       },
       OR: [
         {
-          validationsPointages: {
+          pointagesValides: {
             some: {
               dateValidation: {
                 gte: dateDebut,
@@ -287,7 +287,7 @@ async function analyserPerformanceManagers(userId: string, userRole: string, equ
           }
         },
         {
-          validationsCongesManager: {
+          validationsConge: {
             some: {
               dateValidationManager: {
                 gte: dateDebut,
@@ -299,7 +299,7 @@ async function analyserPerformanceManagers(userId: string, userRole: string, equ
       ]
     },
     include: {
-      validationsPointages: {
+      pointagesValides: {
         where: {
           dateValidation: {
             gte: dateDebut,
@@ -307,7 +307,7 @@ async function analyserPerformanceManagers(userId: string, userRole: string, equ
           }
         }
       },
-      validationsCongesManager: {
+      validationsConge: {
         where: {
           dateValidationManager: {
             gte: dateDebut,
@@ -319,22 +319,22 @@ async function analyserPerformanceManagers(userId: string, userRole: string, equ
   })
 
   const performanceManagers = managersActifs.map(manager => {
-    const validationsPointages = manager.validationsPointages.length
-    const validationsConges = manager.validationsCongesManager.length
+    const validationsPointages = manager.pointagesValides.length
+    const validationsConges = manager.validationsConge.length
     const totalValidations = validationsPointages + validationsConges
 
     // Calculer le taux d'approbation
-    const approbationsPointages = manager.validationsPointages.filter(p => p.statut === 'VALIDE').length
-    const approbationsConges = manager.validationsCongesManager.filter(c => c.statut === 'VALIDE').length
+    const approbationsPointages = manager.pointagesValides.filter(p => p.statut === 'VALIDE').length
+    const approbationsConges = manager.validationsConge.filter(c => c.statut === 'VALIDE_MANAGER').length
     const totalApprobations = approbationsPointages + approbationsConges
     const tauxApprobation = totalValidations > 0 ? (totalApprobations / totalValidations) * 100 : 0
 
     // Calculer le délai moyen
-    const delaisPointages = manager.validationsPointages
+    const delaisPointages = manager.pointagesValides
       .filter(p => p.dateValidation)
       .map(p => (p.dateValidation!.getTime() - p.createdAt.getTime()) / (1000 * 60 * 60 * 24))
     
-    const delaisConges = manager.validationsCongesManager
+    const delaisConges = manager.validationsConge
       .filter(c => c.dateValidationManager)
       .map(c => (c.dateValidationManager!.getTime() - c.createdAt.getTime()) / (1000 * 60 * 60 * 24))
 
