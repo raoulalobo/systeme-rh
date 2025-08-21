@@ -3,19 +3,19 @@
  */
 
 /**
- * Obtient la date du jour en format Date locale (00:00:00 dans le timezone local)
- * Corrige le problème de décalage timezone qui causait l'enregistrement 
- * des pointages avec la date du jour précédent
+ * Obtient la date du jour en format Date UTC (00:00:00 UTC pour le jour actuel local)
+ * CORRIGÉ: Crée une date UTC qui correspond au jour local pour éviter les décalages de timezone
  */
 export function getDateDuJourLocale(): Date {
   const maintenant = new Date()
   
-  // Créer une date locale à 00:00:00 dans le timezone de l'utilisateur
-  // En utilisant toDateString() puis new Date(), on évite les problèmes UTC
-  const dateString = maintenant.toDateString() // "Wed Aug 20 2025"
-  const dateLocale = new Date(dateString) // Crée à 00:00:00 local
-  
-  return dateLocale
+  // Créer une date UTC à 00:00:00 en utilisant les composants de date locaux
+  // Ceci évite les problèmes de décalage timezone avec la base de données
+  return new Date(Date.UTC(
+    maintenant.getFullYear(),
+    maintenant.getMonth(),
+    maintenant.getDate()
+  ))
 }
 
 /**

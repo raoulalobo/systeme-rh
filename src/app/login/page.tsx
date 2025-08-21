@@ -68,7 +68,7 @@ export default function LoginPage() {
                   type="email"
                   autoComplete="email"
                   required
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-500 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="appearance-none block w-full px-3 py-2 border border-gray-400 rounded-md shadow-sm placeholder-gray-700 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="votre.email@entreprise.com"
@@ -87,7 +87,7 @@ export default function LoginPage() {
                   type="password"
                   autoComplete="current-password"
                   required
-                  className="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-500 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="appearance-none block w-full px-3 py-2 border border-gray-400 rounded-md shadow-sm placeholder-gray-700 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
@@ -113,28 +113,38 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-8 pt-6 border-t border-gray-200">
-            <p className="text-sm text-gray-800 text-center mb-4">
+            <p className="text-sm font-medium text-gray-900 text-center mb-4">
               Comptes de démonstration :
             </p>
-            <div className="space-y-2 text-xs text-gray-700">
-              <div className="flex justify-between">
-                <span>Admin :</span>
-                <span>admin@systeme-rh.com</span>
+            <div className="space-y-3 text-xs">
+              <div className="p-3 bg-gray-100 rounded border border-gray-300">
+                <div className="font-bold text-gray-900">Admin</div>
+                <div className="text-blue-700 font-mono font-medium text-sm">admin@systeme-rh.com</div>
               </div>
-              <div className="flex justify-between">
-                <span>RH :</span>
-                <span>admin.rh@systeme-rh.com</span>
+              <div className="p-3 bg-gray-100 rounded border border-gray-300">
+                <div className="font-bold text-gray-900">RH</div>
+                <div className="text-blue-700 font-mono font-medium text-sm">marie.dupont@systeme-rh.com</div>
               </div>
-              <div className="flex justify-between">
-                <span>Manager :</span>
-                <span>manager@systeme-rh.com</span>
+              <div className="p-3 bg-gray-100 rounded border border-gray-300">
+                <div className="font-bold text-gray-900">Manager</div>
+                <div className="text-blue-700 font-mono font-medium text-sm">pierre.martin@systeme-rh.com</div>
               </div>
-              <div className="flex justify-between">
-                <span>Employé :</span>
-                <span>employe1@systeme-rh.com</span>
+              <div className="p-3 bg-yellow-100 rounded border-2 border-yellow-400">
+                <div className="font-bold text-gray-900">Employé</div>
+                <div className="text-blue-800 font-mono font-bold text-sm">jean.durand@systeme-rh.com</div>
+                <div className="text-xs text-yellow-800 font-medium mt-1">⚠️ Attention : "durand" avec un "d"</div>
               </div>
-              <div className="text-center text-gray-700 mt-2">
-                Mot de passe : 123456
+              <div className="text-center mt-4 p-3 bg-green-100 rounded border-2 border-green-400">
+                <div className="font-bold text-green-900 text-sm">Mot de passe pour tous : 123456</div>
+              </div>
+            </div>
+            
+            <div className="mt-4 p-3 bg-blue-100 border-2 border-blue-300 rounded-lg">
+              <p className="text-sm text-blue-900 font-bold mb-2">Services disponibles :</p>
+              <div className="space-y-1 text-sm text-blue-800 font-medium">
+                <div>• Service Technique (18 employés)</div>
+                <div>• Service Commercial (16 employés)</div>
+                <div>• Service Administratif (16 employés)</div>
               </div>
             </div>
           </div>

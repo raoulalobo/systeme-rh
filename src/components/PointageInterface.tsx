@@ -98,7 +98,17 @@ export default function PointageInterface({ pointageExistant, userId }: Pointage
         setPointage(pointageMisAJour)
       } else {
         const error = await response.json()
-        alert(`Erreur: ${error.message}`)
+        
+        // Vérifier si c'est l'erreur du délai minimum
+        if (error.error === 'Minimum 30 minutes de travail requis') {
+          // Calculer le temps déjà écoulé
+          const calculsActuels = getCalculsTempsReel()
+          const tempsEcoule = calculsActuels ? calculsActuels.heuresFormatees : '0h00'
+          
+          alert(`⏱️ Délai minimum requis\n\nVous devez travailler au moins 30 minutes avant de pouvoir pointer votre départ.\n\nTemps déjà travaillé : ${tempsEcoule}\n\nVeuillez patienter encore un peu avant de pointer votre départ.`)
+        } else {
+          alert(`Erreur: ${error.error || error.message}`)
+        }
       }
     } catch (error) {
       alert('Erreur de connexion')

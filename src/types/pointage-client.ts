@@ -5,7 +5,7 @@
 
 // Types pour les enums (alignés avec Prisma et Zod)
 export type LieuTravailClient = 'BUREAU' | 'MER'
-export type StatutPointageClient = 'EN_COURS' | 'EN_ATTENTE' | 'VALIDE' | 'REJETE'
+export type StatutPointageClient = 'EN_COURS' | 'CLOTURE' | 'VALIDE' | 'REJETE'
 export type TypeJourneeClient = 'NORMALE' | 'FORMATION' | 'CHANTIER'
 export type TypeMissionClient = 'STANDARD' | 'LOCAL' | 'ETRANGER'
 
@@ -31,6 +31,13 @@ export interface PointageClient {
   commentaireValidation?: string | null
   createdAt: Date | string
   updatedAt: Date | string
+  
+  // Champs calculés dynamiquement pour pointages EN_COURS
+  dureeMinutesCalculee?: number
+  heuresNormalesCalculees?: number
+  heuresSupplementairesCalculees?: number
+  heuresRecuperationCalculees?: number
+  enCours?: boolean
 }
 
 // Interface pour les props du composant

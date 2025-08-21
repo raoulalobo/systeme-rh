@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { calculerPointageServer, toDecimal, validerHeuresServer } from '@/lib/pointage-calculations-server'
+import { getDateDuJourLocale } from '@/lib/date-utils'
 
 /**
  * API pour pointer le départ
@@ -20,8 +21,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Recherche du pointage d'arrivée pour aujourd'hui
-    const maintenant = new Date()
-    const dateLocale = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate())
+    // Utilisation de la fonction utilitaire pour éviter les problèmes de timezone
+    const dateLocale = getDateDuJourLocale()
 
     const pointageExistant = await prisma.pointage.findFirst({
       where: {
@@ -65,8 +66,17 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Calculs automatiques
+    // Calculs automatiques complets (durée + heures normales/sup + récupération)
     const calculs = calculerPointageServer(heureDebut, heureActuelle)
+    
+    // Calcul de la durée en minutes
+    const dureeMs = heureActuelle.getTime() - heureDebut.getTime()
+    const dureeMinutes = Math.max(0, Math.round(dureeMs / (1000 * 60)))
+    
+    // Calcul des heures de récupération pour travail en mer (40% du temps travaillé)
+    const heuresRecuperation = pointageExistant.lieuTravail === 'MER' 
+      ? Math.round(calculs.totalHeures * 0.4 * 100) / 100 
+      : 0
 
     // Mise à jour du pointage avec tous les calculs
     const pointageMisAJour = await prisma.pointage.update({
@@ -75,8 +85,10 @@ export async function POST(request: NextRequest) {
       },
       data: {
         heureFin: heureActuelle,
+        dureeMinutes,
         heuresNormales: toDecimal(calculs.heuresNormales),
         heuresSupplementaires: toDecimal(calculs.heuresSupplementaires),
+        heuresRecuperation: heuresRecuperation > 0 ? toDecimal(heuresRecuperation) : null,
         retard: calculs.retard,
         statut: 'CLOTURE', // Journée terminée, en attente de validation managériale
       }
@@ -86,9 +98,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       ...pointageMisAJour,
       calculs: {
+        dureeMinutes,
         totalHeures: calculs.totalHeures,
         heuresNormales: calculs.heuresNormales,
         heuresSupplementaires: calculs.heuresSupplementaires,
+        heuresRecuperation,
         retard: calculs.retard,
         minutesRetard: calculs.minutesRetard
       }

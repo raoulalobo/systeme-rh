@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import { authOptions } from '@/lib/auth'
 import DashboardLayout from '@/components/DashboardLayout'
 import DemandeCongeForm from '@/components/DemandeCongeForm'
-import HistoriqueConges from '@/components/HistoriqueConges'
+import HistoriqueCongesRecent from '@/components/HistoriqueCongesRecent'
 
 /**
  * Métadonnées de la page congés employé
@@ -58,9 +58,12 @@ export default async function CongesPage() {
             <DemandeCongeForm />
           </div>
 
-          {/* Colonne droite : Historique */}
-          <div className="space-y-6">
-            <HistoriqueConges />
+          {/* Colonne droite : Historique récent */}
+          <div className="bg-white shadow rounded-lg p-6">
+            <h3 className="text-lg font-medium text-gray-900 mb-4">
+              Historique récent
+            </h3>
+            <HistoriqueCongesRecent userId={session.user.id} />
           </div>
         </div>
       </div>

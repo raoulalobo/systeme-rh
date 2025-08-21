@@ -27,6 +27,11 @@ export async function GET(request: NextRequest) {
     const anneeParam = url.searchParams.get('annee')
     const statutParam = url.searchParams.get('statut')
     const typeCongeParam = url.searchParams.get('typeConge')
+    const dateDebut = url.searchParams.get('dateDebut')
+    const dateFin = url.searchParams.get('dateFin')
+    const limit = parseInt(url.searchParams.get('limit') || '30')
+    const page = parseInt(url.searchParams.get('page') || '1')
+    const offset = (page - 1) * limit
 
     // Construction de l'objet filtres
     const filtresData: any = {}
@@ -60,8 +65,13 @@ export async function GET(request: NextRequest) {
       userId
     }
 
-    // Filtre par année (sur dateDebut)
-    if (validation.data.annee) {
+    // Filtre par dates personnalisées ou année
+    if (dateDebut && dateFin) {
+      whereClause.dateDebut = {
+        gte: new Date(dateDebut),
+        lte: new Date(dateFin)
+      }
+    } else if (validation.data.annee) {
       const debutAnnee = new Date(validation.data.annee, 0, 1)
       const finAnnee = new Date(validation.data.annee, 11, 31, 23, 59, 59)
       
@@ -81,6 +91,11 @@ export async function GET(request: NextRequest) {
       whereClause.typeConge = validation.data.typeConge
     }
 
+    // Compter le total pour la pagination
+    const totalConges = await prisma.conge.count({
+      where: whereClause
+    })
+
     // Récupération des congés avec informations de validation
     const conges = await prisma.conge.findMany({
       where: whereClause,
@@ -93,9 +108,12 @@ export async function GET(request: NextRequest) {
         }
       },
       orderBy: [
+        { updatedAt: 'desc' },
         { createdAt: 'desc' },
         { dateDebut: 'desc' }
-      ]
+      ],
+      take: limit,
+      skip: offset
     })
 
     // Formatage des données pour la réponse
@@ -107,7 +125,8 @@ export async function GET(request: NextRequest) {
       nbJours: conge.nbJours,
       motif: conge.motif,
       statut: conge.statut,
-      createdAt: conge.createdAt.toISOString().split('T')[0],
+      createdAt: conge.createdAt.toISOString(),
+      updatedAt: conge.updatedAt?.toISOString(),
       // Informations de validation manager
       valideParManager: conge.valideParManager,
       dateValidationManager: conge.dateValidationManager?.toISOString().split('T')[0],
@@ -132,6 +151,15 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       success: true,
       conges: congesFormates,
+      total: totalConges,
+      pagination: {
+        total: totalConges,
+        limit,
+        page,
+        offset,
+        totalPages: Math.ceil(totalConges / limit),
+        hasMore: offset + conges.length < totalConges
+      },
       stats,
       filtres: validation.data
     }, { status: 200 })
