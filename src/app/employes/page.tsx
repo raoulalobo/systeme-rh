@@ -4,7 +4,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import DashboardLayout from '@/components/DashboardLayout'
-import { BreadcrumbProvider } from '@/components/BreadcrumbProvider'
+import BreadcrumbProvider from '@/components/BreadcrumbProvider'
 import FormulaireEmploye from '@/components/FormulaireEmploye'
 
 /**
