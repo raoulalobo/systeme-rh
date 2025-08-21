@@ -25,6 +25,7 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
   // Hook pour récupérer les données analytics
   const {
     data,
+    listeEmployesComplete,
     loading,
     error,
     lastRefresh,
@@ -55,12 +56,18 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
     setPeriode(nouvellePeriode)
   }
 
-  // Liste des employés pour le filtre (basée sur les données de comparaison)
-  const employesDisponibles = data.comparaisonEmployes.map(emp => ({
-    id: emp.employeId,
-    nom: emp.nom,
-    matricule: emp.matricule
-  }))
+  // Liste des employés pour le filtre (utilise la liste complète stockée)
+  const employesDisponibles = listeEmployesComplete.length > 0 
+    ? listeEmployesComplete.map(emp => ({
+        id: emp.employeId,
+        nom: emp.nom,
+        matricule: emp.matricule
+      }))
+    : data.comparaisonEmployes.map(emp => ({
+        id: emp.employeId,
+        nom: emp.nom,
+        matricule: emp.matricule
+      }))
 
   if (error) {
     return (
@@ -69,7 +76,7 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
           <div className="text-red-600 text-lg font-semibold mb-2">
             ❌ Erreur de chargement
           </div>
-          <p className="text-gray-600 mb-4">{error}</p>
+          <p className="text-gray-700 mb-4">{error}</p>
           <button
             onClick={refresh}
             className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors"
@@ -90,7 +97,7 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
             <h2 className="text-xl font-bold text-gray-900">
               📊 Analytics des Pointages
             </h2>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-700">
               Analyse détaillée des données de pointage de l'équipe
             </p>
           </div>
@@ -99,13 +106,13 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
           <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
             {/* Sélecteur de période */}
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
+              <label className="block text-xs font-medium text-gray-800 mb-1">
                 Période d'analyse
               </label>
               <select
                 value={periode}
                 onChange={(e) => handleChangePeriode(Number(e.target.value))}
-                className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 {optionsPeriode.map(option => (
                   <option key={option.value} value={option.value}>
@@ -118,13 +125,13 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
             {/* Filtre par employé (seulement si plusieurs employés) */}
             {employesDisponibles.length > 1 && (
               <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">
+                <label className="block text-xs font-medium text-gray-800 mb-1">
                   Employé spécifique
                 </label>
                 <select
                   value={employeSelectionne}
                   onChange={(e) => setEmployeSelectionne(e.target.value)}
-                  className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[150px]"
+                  className="border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[150px]"
                 >
                   <option value="">Toute l'équipe</option>
                   {employesDisponibles.map(emp => (
@@ -170,25 +177,25 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
                 <div className="text-lg font-semibold text-blue-600">
                   {stats.totalPointages}
                 </div>
-                <div className="text-xs text-gray-600">Pointages analysés</div>
+                <div className="text-xs text-gray-700">Pointages analysés</div>
               </div>
               <div className="text-center">
                 <div className="text-lg font-semibold text-green-600">
                   {stats.employesConcernes}
                 </div>
-                <div className="text-xs text-gray-600">Employés concernés</div>
+                <div className="text-xs text-gray-700">Employés concernés</div>
               </div>
               <div className="text-center">
                 <div className="text-lg font-semibold text-purple-600">
                   {periodeInfo.nbJours}j
                 </div>
-                <div className="text-xs text-gray-600">Période analysée</div>
+                <div className="text-xs text-gray-700">Période analysée</div>
               </div>
               <div className="text-center">
                 <div className="text-lg font-semibold text-gray-800">
                   {metrics.moyenneHebdomadaire.toFixed(1)}h
                 </div>
-                <div className="text-xs text-gray-600">Moyenne hebdo</div>
+                <div className="text-xs text-gray-700">Moyenne hebdo</div>
               </div>
             </div>
           </div>
@@ -196,7 +203,7 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
 
         {/* Dernière mise à jour */}
         {lastRefresh && (
-          <div className="mt-2 text-xs text-gray-500 text-center">
+          <div className="mt-2 text-xs text-gray-600 text-center">
             Dernière mise à jour: {lastRefresh.toLocaleString('fr-FR')}
           </div>
         )}
@@ -210,12 +217,12 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
             <h3 className="text-lg font-semibold text-gray-900 mb-2">
               Aucune donnée disponible
             </h3>
-            <p className="text-gray-600">
+            <p className="text-gray-700">
               {employeSelectionne 
                 ? 'Aucun pointage trouvé pour cet employé sur la période sélectionnée.'
                 : 'Aucun pointage trouvé pour cette période.'}
             </p>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-gray-600 mt-2">
               Essayez de modifier la période ou de sélectionner un autre employé.
             </p>
           </div>
@@ -277,7 +284,7 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
                 <div className="text-2xl font-bold text-blue-600">
                   {metrics.totalHeuresEvolution.toFixed(0)}h
                 </div>
-                <div className="text-sm text-gray-600">Heures totales période</div>
+                <div className="text-sm text-gray-700">Heures totales période</div>
                 <div className="text-xs text-gray-500 mt-1">
                   Moy: {metrics.moyenneHeuresParEmploye.toFixed(1)}h/employé
                 </div>
@@ -290,7 +297,7 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
                 <div className="text-2xl font-bold text-green-600">
                   {metrics.employesSansRetard}
                 </div>
-                <div className="text-sm text-gray-600">Sans retard</div>
+                <div className="text-sm text-gray-700">Sans retard</div>
                 <div className="text-xs text-gray-500 mt-1">
                   Taux moy: {metrics.tauxRetardMoyen.toFixed(1)}%
                 </div>
@@ -303,7 +310,7 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
                 <div className="text-2xl font-bold text-orange-600">
                   {metrics.totalHeuresSupplementaires.toFixed(0)}h
                 </div>
-                <div className="text-sm text-gray-600">Heures supplémentaires</div>
+                <div className="text-sm text-gray-700">Heures supplémentaires</div>
                 <div className="text-xs text-gray-500 mt-1">
                   Tendance: {
                     metrics.tendanceHeuresSupp === 'hausse' ? '📈 Hausse' :
@@ -319,7 +326,7 @@ export default function SectionAnalyticsPointages({ userRole }: Props) {
                 <div className="text-2xl font-bold text-purple-600">
                   {metrics.diversiteLieux}
                 </div>
-                <div className="text-sm text-gray-600">Lieux de travail</div>
+                <div className="text-sm text-gray-700">Lieux de travail</div>
                 <div className="text-xs text-gray-500 mt-1">
                   Principal: {metrics.lieuPrincipal?.lieu.substring(0, 10) || 'N/A'}
                 </div>

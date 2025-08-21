@@ -92,6 +92,9 @@ export function usePointageAnalytics(options: UsePointageAnalyticsOptions = {}) 
     tendanceSupplementaires: []
   })
 
+  // Liste complète des employés (pour le filtre)
+  const [listeEmployesComplete, setListeEmployesComplete] = useState<ComparaisonEmployeData[]>([])
+
   // États de chargement et erreur
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -140,6 +143,11 @@ export function usePointageAnalytics(options: UsePointageAnalyticsOptions = {}) 
       setPeriodeInfo(result.periode)
       setStats(result.stats)
       setLastRefresh(new Date())
+
+      // Si aucun employé spécifique n'est filtré, on stocke la liste complète
+      if (!employeId && result.data.comparaisonEmployes.length > 0) {
+        setListeEmployesComplete(result.data.comparaisonEmployes)
+      }
 
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Erreur inconnue'
@@ -239,6 +247,9 @@ export function usePointageAnalytics(options: UsePointageAnalyticsOptions = {}) 
   return {
     // Données principales
     data,
+    
+    // Liste complète des employés pour le filtre
+    listeEmployesComplete,
     
     // États
     loading,
