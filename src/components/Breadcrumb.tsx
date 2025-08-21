@@ -133,7 +133,7 @@ export default function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
                 className={`text-sm font-medium truncate max-w-xs ${
                   item.current 
                     ? 'text-gray-900' 
-                    : 'text-gray-700'
+                    : 'text-gray-800'
                 }`}
                 aria-current={item.current ? 'page' : undefined}
                 title={item.label} // Tooltip pour les textes tronqués
@@ -143,7 +143,7 @@ export default function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
             ) : (
               <Link
                 href={item.href}
-                className="inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors truncate max-w-xs"
+                className="inline-flex items-center text-sm font-medium text-gray-800 hover:text-blue-600 transition-colors truncate max-w-xs"
                 title={item.label} // Tooltip pour les textes tronqués
               >
                 {item.label}

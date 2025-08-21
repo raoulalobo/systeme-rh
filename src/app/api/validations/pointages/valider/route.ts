@@ -77,8 +77,25 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // TODO: Vérifier que le manager peut valider ce pointage (équipe)
-    // if (userRole === 'MANAGER' && pointageExistant.user.managerId !== session.user.id)
+    // Vérifier que le manager peut valider ce pointage (équipe)
+    if (userRole === 'MANAGER') {
+      // Récupérer les informations de l'employé pour vérifier le managerId
+      const employeAvecManager = await prisma.user.findUnique({
+        where: { id: pointageExistant.userId },
+        select: { 
+          managerId: true,
+          name: true,
+          matricule: true 
+        }
+      })
+
+      if (!employeAvecManager || employeAvecManager.managerId !== session.user.id) {
+        return NextResponse.json(
+          { error: 'Vous ne pouvez valider que les pointages de votre équipe directe' },
+          { status: 403 }
+        )
+      }
+    }
 
     // Mise à jour du pointage avec validation
     const pointageValide = await prisma.pointage.update({

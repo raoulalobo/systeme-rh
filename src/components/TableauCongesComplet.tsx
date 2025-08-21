@@ -276,25 +276,25 @@ export default function TableauCongesComplet({ userId }: TableauCongesCompletPro
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                 Type
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                 Période
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                 Durée
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                 Statut
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                 Demandé le
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                 Motif
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                 Actions
               </th>
             </tr>
@@ -313,7 +313,7 @@ export default function TableauCongesComplet({ userId }: TableauCongesCompletPro
               ))
             ) : conges.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
+                <td colSpan={7} className="px-6 py-12 text-center text-gray-700">
                   Aucune demande de congé trouvée pour les critères sélectionnés
                 </td>
               </tr>
@@ -333,7 +333,7 @@ export default function TableauCongesComplet({ userId }: TableauCongesCompletPro
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                       <div>
                         <div>{new Date(conge.dateDebut).toLocaleDateString('fr-FR')}</div>
-                        <div className="text-xs text-gray-500">
+                        <div className="text-xs text-gray-700">
                           au {new Date(conge.dateFin).toLocaleDateString('fr-FR')}
                         </div>
                       </div>
@@ -442,7 +442,7 @@ export default function TableauCongesComplet({ userId }: TableauCongesCompletPro
                   <button
                     onClick={() => updateFiltre('page', Math.max(1, filtres.page - 1))}
                     disabled={filtres.page === 1}
-                    className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50"
+                    className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
                   >
                     ←
                   </button>
@@ -459,7 +459,7 @@ export default function TableauCongesComplet({ userId }: TableauCongesCompletPro
                         className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${
                           page === filtres.page
                             ? 'z-10 bg-blue-50 border-blue-500 text-blue-600'
-                            : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50'
+                            : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
                         }`}
                       >
                         {page}
@@ -470,7 +470,7 @@ export default function TableauCongesComplet({ userId }: TableauCongesCompletPro
                   <button
                     onClick={() => updateFiltre('page', Math.min(totalPages, filtres.page + 1))}
                     disabled={filtres.page === totalPages}
-                    className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50"
+                    className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
                   >
                     →
                   </button>

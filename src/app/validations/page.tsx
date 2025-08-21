@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { redirect } from 'next/navigation'
 import { authOptions } from '@/lib/auth'
 import DashboardLayout from '@/components/DashboardLayout'
+import SectionAnalyticsPointages from '@/components/SectionAnalyticsPointages'
 import Link from 'next/link'
 
 /**
@@ -201,6 +202,9 @@ export default async function ValidationsPage() {
             </div>
           </div>
         </div>
+
+        {/* Section Analytics des Pointages */}
+        <SectionAnalyticsPointages userRole={userRole} />
 
         {/* Instructions */}
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">

@@ -31,7 +31,7 @@ export default async function DashboardPage() {
             <h1 className="text-3xl font-bold text-gray-900 mb-2">
               Tableau de Bord
             </h1>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-gray-700">
               Vue d'ensemble de vos activités et statistiques
             </p>
           </div>
@@ -57,8 +57,8 @@ export default async function DashboardPage() {
                   </div>
                 </div>
                 <div className="ml-3 flex-1">
-                  <p className="text-sm font-medium text-gray-600">Nbre d'heure de travail</p>
-                  <p className="text-sm text-gray-500">sur les 30 derniers jours</p>
+                  <p className="text-sm font-medium text-gray-800">Nbre d'heure de travail</p>
+                  <p className="text-sm text-gray-700">sur les 30 derniers jours</p>
                   <p className="text-xl font-bold text-gray-900 mt-1">{stats.totalHeures}h</p>
                 </div>
               </div>
@@ -75,8 +75,8 @@ export default async function DashboardPage() {
                   </div>
                 </div>
                 <div className="ml-3 flex-1">
-                  <p className="text-sm font-medium text-gray-600">Nbre d'heure de supp</p>
-                  <p className="text-sm text-gray-500">sur les 30 derniers jours</p>
+                  <p className="text-sm font-medium text-gray-800">Nbre d'heure de supp</p>
+                  <p className="text-sm text-gray-700">sur les 30 derniers jours</p>
                   <p className="text-xl font-bold text-orange-600 mt-1">{stats.totalHeuresSupplementaires}h</p>
                 </div>
               </div>
@@ -93,8 +93,8 @@ export default async function DashboardPage() {
                   </div>
                 </div>
                 <div className="ml-3 flex-1">
-                  <p className="text-sm font-medium text-gray-600">Nbre d'heure de retards</p>
-                  <p className="text-sm text-gray-500">sur les 30 derniers jours</p>
+                  <p className="text-sm font-medium text-gray-800">Nbre d'heure de retards</p>
+                  <p className="text-sm text-gray-700">sur les 30 derniers jours</p>
                   <p className="text-xl font-bold text-red-600 mt-1">{stats.heuresRetard}h</p>
                 </div>
               </div>
@@ -111,8 +111,8 @@ export default async function DashboardPage() {
                   </div>
                 </div>
                 <div className="ml-3 flex-1">
-                  <p className="text-sm font-medium text-gray-600">Nbre d'heure de congés</p>
-                  <p className="text-sm text-gray-500">restant</p>
+                  <p className="text-sm font-medium text-gray-800">Nbre d'heure de congés</p>
+                  <p className="text-sm text-gray-700">restant</p>
                   <p className="text-xl font-bold text-green-600 mt-1">
                     {isManager || isAdminRH ? 'N/A' : `${stats.joursCongesRestant} jours`}
                   </p>

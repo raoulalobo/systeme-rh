@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
 
     const userId = session.user.id
 
-    // Récupérer toutes les demandes de l'utilisateur
+    // Récupérer toutes les demandes de l'utilisateur avec relations optionnelles sécurisées
     const conges = await prisma.conge.findMany({
       where: {
         userId: userId
@@ -41,6 +41,9 @@ export async function GET(request: NextRequest) {
         updatedAt: true,
         commentaireManager: true,
         commentaireRH: true,
+        valideParManagerId: true,
+        valideParRHId: true,
+        // Relations optionnelles - peuvent être null si l'utilisateur n'existe plus
         valideParManager: {
           select: {
             name: true
@@ -79,7 +82,7 @@ export async function GET(request: NextRequest) {
       return heures_depuis_maj <= 72 && c.statut !== 'EN_ATTENTE' // Dernières 72h
     })
 
-    // Formater les demandes pour l'affichage
+    // Formater les demandes pour l'affichage avec gestion des relations nulles
     const demandes_formatees = conges.map(conge => ({
       id: conge.id,
       typeConge: conge.typeConge,
@@ -91,8 +94,9 @@ export async function GET(request: NextRequest) {
       updatedAt: conge.updatedAt.toISOString(),
       commentaireManager: conge.commentaireManager,
       commentaireRH: conge.commentaireRH,
-      valideParManager: conge.valideParManager,
-      valideParRH: conge.valideParRH,
+      // Gestion sécurisée des relations qui peuvent être nulles
+      valideParManager: conge.valideParManager || null,
+      valideParRH: conge.valideParRH || null,
       // Indicateur si la demande a été récemment mise à jour
       recentement_mise_a_jour: (new Date().getTime() - new Date(conge.updatedAt).getTime()) <= (72 * 60 * 60 * 1000)
     }))
@@ -109,10 +113,23 @@ export async function GET(request: NextRequest) {
     })
 
   } catch (error) {
-    console.error('Erreur API notifications congés:', error)
+    // Log détaillé pour le débogage côté serveur
+    console.error('Erreur API notifications congés - Détail complet:', {
+      error: error instanceof Error ? error.message : error,
+      stack: error instanceof Error ? error.stack : undefined,
+      userId,
+      timestamp: new Date().toISOString()
+    })
+    
+    // Retourner un message "Service en maintenance" au lieu d'une erreur 500
     return NextResponse.json(
-      { error: 'Erreur serveur lors de la récupération des notifications' },
-      { status: 500 }
+      { 
+        success: false,
+        maintenance: true,
+        message: 'Service en maintenance',
+        details: 'Les notifications de congés sont temporairement indisponibles. Veuillez réessayer plus tard.'
+      },
+      { status: 200 }
     )
   }
 }

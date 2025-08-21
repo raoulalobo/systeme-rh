@@ -52,10 +52,20 @@ export async function GET(request: NextRequest) {
     const whereCondition: any = {}
 
     // Pour les managers normaux, limiter à leur équipe
-    // TODO: Implémenter la logique d'équipe quand le modèle sera étendu
-    // Pour l'instant, tous les managers peuvent voir tous les pointages
     if (userRole === 'MANAGER') {
-      // whereCondition.user = { managerId: session.user.id }
+      // Récupérer les employés sous ce manager
+      const employes = await prisma.user.findMany({
+        where: { managerId: session.user.id },
+        select: { id: true }
+      })
+
+      if (employes.length === 0) {
+        return NextResponse.json([], { status: 200 })
+      }
+
+      whereCondition.userId = {
+        in: employes.map(emp => emp.id)
+      }
     }
 
     // Filtre par statut (par défaut CLOTURE pour validation)

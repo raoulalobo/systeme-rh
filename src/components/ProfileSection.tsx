@@ -101,7 +101,7 @@ export default function ProfileSection() {
           <p className="text-lg text-blue-600 font-medium mb-2">
             {formatRole(user.role)}
           </p>
-          <div className="space-y-1 text-sm text-gray-600">
+          <div className="space-y-1 text-sm text-gray-800">
             <p>
               <span className="font-medium">Email:</span> {user.email}
             </p>
@@ -121,19 +121,19 @@ export default function ProfileSection() {
           </h4>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600">Date d'embauche:</span>
+              <span className="text-gray-800">Date d'embauche:</span>
               <span className="text-gray-900 font-medium">
                 {formatDateEmbauche(user.dateEmbauche)}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Ancienneté:</span>
+              <span className="text-gray-800">Ancienneté:</span>
               <span className="text-gray-900 font-medium">
                 {calculateAnciennete(user.dateEmbauche)}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Statut:</span>
+              <span className="text-gray-800">Statut:</span>
               <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
                 Actif
               </span>
@@ -150,7 +150,7 @@ export default function ProfileSection() {
             <div className="space-y-2 text-sm">
               {user.managerId && (
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Manager:</span>
+                  <span className="text-gray-800">Manager:</span>
                   <span className="text-gray-900 font-medium">
                     {/* Le nom du manager sera affiché si disponible */}
                     Voir données manager
@@ -159,7 +159,7 @@ export default function ProfileSection() {
               )}
               {user.role === 'MANAGER' && (
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Équipe:</span>
+                  <span className="text-gray-800">Équipe:</span>
                   <span className="text-gray-900 font-medium">
                     {/* Nombre d'employés gérés */}
                     Manager d'équipe
