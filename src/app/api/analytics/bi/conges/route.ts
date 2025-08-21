@@ -351,7 +351,7 @@ async function calculerCongesPlanifies(whereConditions: any) {
         lte: dans90jours
       },
       statut: {
-        in: ['VALIDE_MANAGER', 'VALIDE_RH', 'EN_ATTENTE_MANAGER', 'EN_ATTENTE_RH']
+        in: ['VALIDE_MANAGER', 'VALIDE_RH', 'EN_ATTENTE']
       }
     },
     include: {
