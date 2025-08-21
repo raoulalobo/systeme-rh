@@ -15,15 +15,20 @@ import { prisma } from '@/lib/prisma'
  */
 export async function GET(request: NextRequest) {
   try {
+    console.log('🚀 [API Congés] Début de la requête')
+    
     const session = await getServerSession(authOptions)
+    console.log('🔐 [API Congés] Session récupérée:', { userId: session?.user?.id, role: session?.user?.role })
     
     if (!session || !session.user) {
+      console.error('❌ [API Congés] Session invalide')
       return NextResponse.json({ error: 'Non authentifié' }, { status: 401 })
     }
 
     // Vérifier les permissions BI
     const userRole = session.user.role
     if (!['MANAGER', 'ADMIN_RH', 'ADMIN'].includes(userRole)) {
+      console.error('❌ [API Congés] Permissions insuffisantes:', userRole)
       return NextResponse.json({ error: 'Permission insuffisante' }, { status: 403 })
     }
 
@@ -31,6 +36,8 @@ export async function GET(request: NextRequest) {
     const periode = parseInt(searchParams.get('periode') || '365') // Par défaut 1 an pour les congés
     const equipeId = searchParams.get('equipe')
     const userId = session.user.id
+    
+    console.log('📋 [API Congés] Paramètres:', { periode, equipeId, userId, userRole })
 
     // Calculer la date de début selon la période
     const dateDebut = new Date()
@@ -39,6 +46,11 @@ export async function GET(request: NextRequest) {
 
     const dateFin = new Date()
     dateFin.setHours(23, 59, 59, 999)
+
+    console.log('📅 [API Congés] Période calculée:', { 
+      dateDebut: dateDebut.toISOString(), 
+      dateFin: dateFin.toISOString() 
+    })
 
     // Construire les conditions de filtre selon le rôle
     let whereConditions: any = {
@@ -72,49 +84,98 @@ export async function GET(request: NextRequest) {
       }
     }
 
+    console.log('🔍 [API Congés] Conditions WHERE:', JSON.stringify(whereConditions, null, 2))
+
     // 1. Récupérer tous les congés avec informations utilisateur
-    const conges = await prisma.conge.findMany({
-      where: whereConditions,
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            matricule: true,
-            managerId: true,
-            manager: {
-              select: { name: true }
+    console.log('📊 [API Congés] Début requête Prisma conges...')
+    let conges
+    try {
+      conges = await prisma.conge.findMany({
+        where: whereConditions,
+        include: {
+          user: {
+            select: {
+              id: true,
+              name: true,
+              matricule: true,
+              managerId: true,
+              manager: {
+                select: { name: true }
+              }
             }
           }
+        },
+        orderBy: {
+          dateDebut: 'asc'
         }
-      },
-      orderBy: {
-        dateDebut: 'asc'
+      })
+      console.log('✅ [API Congés] Congés récupérés:', { count: conges.length })
+    } catch (error) {
+      console.error('❌ [API Congés] Erreur requête conges:', error)
+      throw new Error(`Erreur lors de la récupération des congés: ${error instanceof Error ? error.message : 'Erreur inconnue'}`)
+    }
+
+    // Validation des données de congés
+    if (!Array.isArray(conges)) {
+      throw new Error('Les données de congés ne sont pas un tableau')
+    }
+    
+    // Vérifier que les congés ont les propriétés requises
+    for (const conge of conges) {
+      if (!conge.typeConge || typeof conge.nbJours !== 'number' || !conge.dateDebut || !conge.dateFin || !conge.statut) {
+        console.error('❌ [API Congés] Congé avec données manquantes:', conge)
+        throw new Error('Congé avec données incomplètes détecté')
       }
-    })
+    }
 
     // 2. Utilisation des congés par type
+    console.log('📈 [API Congés] Calcul utilisation par type...')
     const utilisationParType = calculerUtilisationParType(conges)
+    console.log('✅ [API Congés] Utilisation par type calculée:', utilisationParType.length)
 
     // 3. Saisonnalité des congés (par mois)
+    console.log('📊 [API Congés] Calcul saisonnalité...')
     const saisonnalite = calculerSaisonnaliteConges(conges)
+    console.log('✅ [API Congés] Saisonnalité calculée')
 
     // 4. Soldes de congés par équipe (estimation)
-    const soldesParEquipe = await calculerSoldesParEquipe(whereConditions, userId, userRole)
+    console.log('💰 [API Congés] Calcul soldes par équipe...')
+    let soldesParEquipe
+    try {
+      soldesParEquipe = await calculerSoldesParEquipe(whereConditions, userId, userRole)
+      console.log('✅ [API Congés] Soldes par équipe calculés:', soldesParEquipe.length)
+    } catch (error) {
+      console.error('❌ [API Congés] Erreur calcul soldes:', error)
+      throw new Error(`Erreur lors du calcul des soldes par équipe: ${error instanceof Error ? error.message : 'Erreur inconnue'}`)
+    }
 
     // 5. Congés planifiés (prochains 90 jours)
-    const congesPlanifies = await calculerCongesPlanifies(whereConditions)
+    console.log('📅 [API Congés] Calcul congés planifiés...')
+    let congesPlanifies
+    try {
+      congesPlanifies = await calculerCongesPlanifies(whereConditions)
+      console.log('✅ [API Congés] Congés planifiés calculés:', congesPlanifies.length)
+    } catch (error) {
+      console.error('❌ [API Congés] Erreur congés planifiés:', error)
+      throw new Error(`Erreur lors du calcul des congés planifiés: ${error instanceof Error ? error.message : 'Erreur inconnue'}`)
+    }
 
     // 6. Statistiques globales
+    console.log('📊 [API Congés] Calcul statistiques globales...')
     const totalConges = conges.length
     const joursCongesTotal = conges.reduce((sum, conge) => sum + conge.nbJours, 0)
     const moyenneJoursParConge = totalConges > 0 ? joursCongesTotal / totalConges : 0
+    console.log('✅ [API Congés] Stats globales:', { totalConges, joursCongesTotal })
 
     // 7. Répartition par statut
+    console.log('📈 [API Congés] Calcul répartition statuts...')
     const repartitionStatuts = calculerRepartitionStatuts(conges)
+    console.log('✅ [API Congés] Répartition statuts calculée')
 
     // 8. Analyse des durées de congés
+    console.log('📊 [API Congés] Analyse des durées...')
     const analyseDurees = calculerAnalyseDurees(conges)
+    console.log('✅ [API Congés] Analyse durées terminée')
 
     return NextResponse.json({
       success: true,
@@ -206,6 +267,8 @@ function calculerSaisonnaliteConges(conges: any[]) {
  * Calcule les soldes de congés par équipe (estimation basée sur les congés pris)
  */
 async function calculerSoldesParEquipe(whereConditions: any, userId: string, userRole: string) {
+  console.log('💰 [calculerSoldesParEquipe] Début calcul', { userId, userRole })
+  
   // Récupérer tous les employés concernés
   let employesConditions: any = {}
   
@@ -215,6 +278,8 @@ async function calculerSoldesParEquipe(whereConditions: any, userId: string, use
     employesConditions.managerId = whereConditions.user.managerId
   }
 
+  console.log('🔍 [calculerSoldesParEquipe] Conditions employés:', employesConditions)
+
   const employes = await prisma.user.findMany({
     where: employesConditions,
     include: {
@@ -223,7 +288,9 @@ async function calculerSoldesParEquipe(whereConditions: any, userId: string, use
       },
       conges: {
         where: {
-          statut: 'VALIDE',
+          statut: {
+            in: ['VALIDE_MANAGER', 'VALIDE_RH']
+          },
           dateDebut: {
             gte: new Date(new Date().getFullYear(), 0, 1), // Début année courante
             lte: new Date()
@@ -232,6 +299,8 @@ async function calculerSoldesParEquipe(whereConditions: any, userId: string, use
       }
     }
   })
+  
+  console.log('✅ [calculerSoldesParEquipe] Employés récupérés:', employes.length)
 
   // Calculer les soldes par équipe
   const soldesEquipes = employes.reduce((acc, employe) => {
@@ -282,7 +351,7 @@ async function calculerCongesPlanifies(whereConditions: any) {
         lte: dans90jours
       },
       statut: {
-        in: ['VALIDE', 'EN_ATTENTE_MANAGER', 'EN_ATTENTE_RH']
+        in: ['VALIDE_MANAGER', 'VALIDE_RH', 'EN_ATTENTE_MANAGER', 'EN_ATTENTE_RH']
       }
     },
     include: {

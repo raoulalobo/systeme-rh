@@ -102,8 +102,9 @@ export default function StatistiquesConges({ periode, equipe }: StatistiquesCong
       setDonnees(data)
       setError(null)
     } catch (error) {
-      console.error('Erreur:', error)
-      setError('Impossible de charger les données de congés')
+      console.error('Erreur StatistiquesConges:', error)
+      const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue'
+      setError(`Impossible de charger les données de congés: ${errorMessage}`)
       setDonnees(null)
     } finally {
       setLoading(false)
