@@ -212,14 +212,14 @@ export default function EmployesPage() {
                   placeholder="Rechercher par nom, email, matricule, poste..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
                 />
               </div>
               
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               >
                 <option value="ALL">Tous les rôles</option>
                 <option value="EMPLOYE">Employés</option>
@@ -233,23 +233,23 @@ export default function EmployesPage() {
           {/* Statistiques */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="bg-white p-6 rounded-lg shadow">
-              <h3 className="text-sm font-medium text-gray-500">Total Employés</h3>
+              <h3 className="text-sm font-medium text-gray-800">Total Employés</h3>
               <p className="text-2xl font-bold text-gray-900">{users.length}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow">
-              <h3 className="text-sm font-medium text-gray-500">Employés</h3>
+              <h3 className="text-sm font-medium text-gray-800">Employés</h3>
               <p className="text-2xl font-bold text-green-600">
                 {users.filter(u => u.role === 'EMPLOYE').length}
               </p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow">
-              <h3 className="text-sm font-medium text-gray-500">Managers</h3>
+              <h3 className="text-sm font-medium text-gray-800">Managers</h3>
               <p className="text-2xl font-bold text-blue-600">
                 {users.filter(u => u.role === 'MANAGER').length}
               </p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow">
-              <h3 className="text-sm font-medium text-gray-500">AdminRH</h3>
+              <h3 className="text-sm font-medium text-gray-800">AdminRH</h3>
               <p className="text-2xl font-bold text-purple-600">
                 {users.filter(u => u.role === 'ADMIN_RH').length}
               </p>
@@ -315,20 +315,20 @@ export default function EmployesPage() {
                             <div className="text-sm font-medium text-gray-900">
                               {user.nomComplet}
                             </div>
-                            <div className="text-sm text-gray-500">{user.email}</div>
-                            <div className="text-xs text-gray-400">#{user.matricule}</div>
+                            <div className="text-sm text-gray-800">{user.email}</div>
+                            <div className="text-xs text-gray-700">#{user.matricule}</div>
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           {getRoleBadge(user.role)}
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
                           {user.managerNom || '-'}
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
                           {user.poste || '-'}
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
                           {new Date(user.dateEmbauche).toLocaleDateString('fr-FR')}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
@@ -416,45 +416,45 @@ export default function EmployesPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-500">Nom complet</label>
+                    <label className="block text-sm font-medium text-gray-800">Nom complet</label>
                     <p className="text-gray-900">{selectedUser.nomComplet}</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-500">Email</label>
+                    <label className="block text-sm font-medium text-gray-800">Email</label>
                     <p className="text-gray-900">{selectedUser.email}</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-500">Matricule</label>
+                    <label className="block text-sm font-medium text-gray-800">Matricule</label>
                     <p className="text-gray-900">{selectedUser.matricule}</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-500">Rôle</label>
+                    <label className="block text-sm font-medium text-gray-800">Rôle</label>
                     <p className="text-gray-900">{getRoleBadge(selectedUser.role)}</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-500">Manager</label>
+                    <label className="block text-sm font-medium text-gray-800">Manager</label>
                     <p className="text-gray-900">{selectedUser.managerNom || '-'}</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-500">Poste</label>
+                    <label className="block text-sm font-medium text-gray-800">Poste</label>
                     <p className="text-gray-900">{selectedUser.poste || '-'}</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-500">Téléphone</label>
+                    <label className="block text-sm font-medium text-gray-800">Téléphone</label>
                     <p className="text-gray-900">{selectedUser.telephone || '-'}</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-500">Date d'embauche</label>
+                    <label className="block text-sm font-medium text-gray-800">Date d'embauche</label>
                     <p className="text-gray-900">
                       {new Date(selectedUser.dateEmbauche).toLocaleDateString('fr-FR')}
                     </p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-500">Employés sous responsabilité</label>
+                    <label className="block text-sm font-medium text-gray-800">Employés sous responsabilité</label>
                     <p className="text-gray-900">{selectedUser.nombreEmployes}</p>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-500">Créé le</label>
+                    <label className="block text-sm font-medium text-gray-800">Créé le</label>
                     <p className="text-gray-900">
                       {new Date(selectedUser.createdAt).toLocaleDateString('fr-FR')}
                     </p>

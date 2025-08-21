@@ -204,7 +204,7 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Informations personnelles */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Prénom *
               </label>
               <input
@@ -213,12 +213,12 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 value={formData.prenom}
                 onChange={handleInputChange}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Nom *
               </label>
               <input
@@ -227,12 +227,12 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 value={formData.nom}
                 onChange={handleInputChange}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Email *
               </label>
               <input
@@ -241,12 +241,12 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 value={formData.email}
                 onChange={handleInputChange}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Matricule *
               </label>
               <input
@@ -255,12 +255,12 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 value={formData.matricule}
                 onChange={handleInputChange}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Rôle *
               </label>
               <select
@@ -268,7 +268,7 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 value={formData.role}
                 onChange={handleInputChange}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               >
                 <option value="EMPLOYE">Employé</option>
                 <option value="MANAGER">Manager</option>
@@ -282,7 +282,7 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Manager
               </label>
               <select
@@ -290,7 +290,7 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 value={formData.managerId}
                 onChange={handleInputChange}
                 disabled={loadingManagers}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 text-gray-900"
               >
                 <option value="">Aucun manager</option>
                 {managers.map(manager => (
@@ -302,7 +302,7 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Poste
               </label>
               <input
@@ -310,12 +310,12 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 name="poste"
                 value={formData.poste}
                 onChange={handleInputChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Téléphone
               </label>
               <input
@@ -323,12 +323,12 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 name="telephone"
                 value={formData.telephone}
                 onChange={handleInputChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Date d'embauche *
               </label>
               <input
@@ -337,12 +337,12 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 value={formData.dateEmbauche}
                 onChange={handleInputChange}
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Date de naissance
               </label>
               <input
@@ -350,12 +350,12 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 name="dateNaissance"
                 value={formData.dateNaissance}
                 onChange={handleInputChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Salaire (€)
               </label>
               <input
@@ -365,13 +365,13 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 onChange={handleInputChange}
                 step="0.01"
                 min="0"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
             {/* Mot de passe - seulement pour création ou si on veut changer */}
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 {isEditMode ? 'Nouveau mot de passe (laisser vide pour conserver)' : 'Mot de passe *'}
               </label>
               <input
@@ -380,13 +380,13 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 value={formData.password}
                 onChange={handleInputChange}
                 required={!isEditMode}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
 
             {(formData.password || !isEditMode) && (
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-800 mb-1">
                   Confirmer le mot de passe *
                 </label>
                 <input
@@ -395,14 +395,14 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                   value={formData.confirmPassword}
                   onChange={handleInputChange}
                   required={!isEditMode || !!formData.password}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
                 />
               </div>
             )}
 
             {/* Adresse */}
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-800 mb-1">
                 Adresse
               </label>
               <textarea
@@ -410,7 +410,7 @@ export default function FormulaireEmploye({ user, onClose, onSuccess }: Formulai
                 value={formData.adresse}
                 onChange={handleInputChange}
                 rows={3}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
               />
             </div>
           </div>
