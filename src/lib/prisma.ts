@@ -104,7 +104,7 @@ export async function getPointagesForExport(
 }
 
 /**
- * Calcule les statistiques pour le dashboard
+ * Calcule les statistiques pour le dashboard sur les 30 derniers jours
  */
 export async function getDashboardStats(userId?: string, isManager = false, isAdminRH = false) {
   const where: any = {}
@@ -119,17 +119,18 @@ export async function getDashboardStats(userId?: string, isManager = false, isAd
     }
   }
   
+  // Période des 30 derniers jours
   const maintenant = new Date()
-  const debutMois = new Date(maintenant.getFullYear(), maintenant.getMonth(), 1)
-  const finMois = new Date(maintenant.getFullYear(), maintenant.getMonth() + 1, 0)
+  const il_y_a_30_jours = new Date()
+  il_y_a_30_jours.setDate(maintenant.getDate() - 30)
   
-  // Pointages du mois
-  const pointagesMois = await prisma.pointage.findMany({
+  // Pointages des 30 derniers jours
+  const pointages30j = await prisma.pointage.findMany({
     where: {
       ...where,
       date: {
-        gte: debutMois,
-        lte: finMois
+        gte: il_y_a_30_jours,
+        lte: maintenant
       }
     },
     include: {
@@ -137,34 +138,66 @@ export async function getDashboardStats(userId?: string, isManager = false, isAd
     }
   })
   
-  // Congés en attente
+  // Congés en attente (toutes périodes)
   const congesEnAttente = await prisma.conge.findMany({
     where: {
       ...where,
       statut: 'EN_ATTENTE'
     }
   })
+
+  // Solde de congés restant pour l'utilisateur (si pas manager/admin)
+  let joursCongesRestant = 0
+  if (userId && !isManager && !isAdminRH) {
+    try {
+      // Calculer le solde de congés pour l'année courante
+      const anneeActuelle = maintenant.getFullYear()
+      const debutAnnee = new Date(anneeActuelle, 0, 1)
+      const finAnnee = new Date(anneeActuelle, 11, 31)
+
+      // Congés validés de l'année
+      const congesValides = await prisma.conge.findMany({
+        where: {
+          userId,
+          statut: 'VALIDE_RH',
+          dateDebut: {
+            gte: debutAnnee,
+            lte: finAnnee
+          }
+        }
+      })
+
+      const joursUtilises = congesValides.reduce((total, conge) => total + conge.nbJours, 0)
+      const joursEnAttente = congesEnAttente.reduce((total, conge) => total + conge.nbJours, 0)
+      
+      // Jours acquis par an (standard 24 jours)
+      const joursAcquisAnnee = 24
+      joursCongesRestant = Math.max(0, joursAcquisAnnee - joursUtilises - joursEnAttente)
+    } catch (error) {
+      console.warn('Erreur calcul congés restant:', error)
+    }
+  }
   
   // Calculs des statistiques
-  const totalHeures = pointagesMois.reduce((acc, p) => {
+  const totalHeures = pointages30j.reduce((acc, p) => {
     return acc + (p.heuresNormales?.toNumber() || 0) + (p.heuresSupplementaires?.toNumber() || 0)
   }, 0)
   
-  const totalHeuresSupplementaires = pointagesMois.reduce((acc, p) => {
+  const totalHeuresSupplementaires = pointages30j.reduce((acc, p) => {
     return acc + (p.heuresSupplementaires?.toNumber() || 0)
   }, 0)
-  
-  const retards = pointagesMois.filter(p => {
-    const heureDebut = new Date(p.heureDebut)
-    // Retard si arrivée après 8h15 (tolérance de 15 minutes)
-    return heureDebut.getHours() > 8 || (heureDebut.getHours() === 8 && heureDebut.getMinutes() > 15)
-  }).length
+
+  // Calcul des heures de retard (basé sur le flag retard stocké)
+  const pointagesEnRetard = pointages30j.filter(p => p.retard === true)
+  const heuresRetard = pointagesEnRetard.length * 0.25 // Estimation: 15 min par retard = 0.25h
   
   return {
-    totalHeures,
-    totalHeuresSupplementaires,
-    retards,
+    totalHeures: Math.round(totalHeures * 100) / 100,
+    totalHeuresSupplementaires: Math.round(totalHeuresSupplementaires * 100) / 100,
+    heuresRetard: Math.round(heuresRetard * 100) / 100,
+    joursCongesRestant,
+    retards: pointagesEnRetard.length, // Gardé pour compatibilité
     congesEnAttente: congesEnAttente.length,
-    pointagesMois: pointagesMois.length,
+    pointagesMois: pointages30j.length, // Renommé pour clarté mais garde le même nom
   }
 }

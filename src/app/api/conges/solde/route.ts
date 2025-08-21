@@ -155,21 +155,9 @@ export async function GET(request: NextRequest) {
     const joursDisponibles = joursAcquisAnnee + joursReportAnnee
     const joursRestants = joursDisponibles - joursPrisAnnee - joursEnAttente
 
-    // Vérifier s'il y a eu des retards récents (règle métier)
-    const il_y_a_30_jours = new Date()
-    il_y_a_30_jours.setDate(il_y_a_30_jours.getDate() - 30)
-
-    const retardsRecents = await prisma.pointage.count({
-      where: {
-        userId,
-        retard: true,
-        date: {
-          gte: il_y_a_30_jours
-        }
-      }
-    })
-
-    const peutDemanderConges = retardsRecents === 0
+    // Les employés peuvent toujours demander des congés
+    const retardsRecents = 0
+    const peutDemanderConges = true
 
     // Construire la réponse
     const solde = {

@@ -57,29 +57,6 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Vérifier les retards récents (règle métier : pas de congés si retards)
-    const il_y_a_30_jours = new Date()
-    il_y_a_30_jours.setDate(il_y_a_30_jours.getDate() - 30)
-
-    const retardsRecents = await prisma.pointage.count({
-      where: {
-        userId,
-        retard: true,
-        date: {
-          gte: il_y_a_30_jours
-        }
-      }
-    })
-
-    if (retardsRecents > 0) {
-      return NextResponse.json(
-        { 
-          error: `Impossible de demander des congés : ${retardsRecents} retard(s) dans les 30 derniers jours. Les congés nécessitent une assiduité parfaite.`,
-          retardsRecents 
-        },
-        { status: 400 }
-      )
-    }
 
     // Vérifier les conflits avec d'autres congés de l'employé
     const congesExistants = await prisma.conge.findMany({

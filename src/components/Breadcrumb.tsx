@@ -64,13 +64,20 @@ export default function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
       return []
     }
 
-    // Toujours commencer par l'accueil (sauf si on est déjà sur le dashboard)
-    if (pathname !== '/dashboard') {
+    // Cas spécial pour la page dashboard : afficher seulement "Tableau de bord"
+    if (pathname === '/dashboard') {
       breadcrumbItems.push({
-        label: 'Accueil',
-        href: '/dashboard'
+        label: 'Tableau de bord',
+        current: true
       })
+      return breadcrumbItems
     }
+
+    // Pour les autres pages : commencer par l'accueil
+    breadcrumbItems.push({
+      label: 'Accueil',
+      href: '/dashboard'
+    })
 
     // Construire les éléments du breadcrumb segment par segment
     let currentPath = ''
@@ -78,11 +85,6 @@ export default function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
     segments.forEach((segment, index) => {
       currentPath += `/${segment}`
       const isLast = index === segments.length - 1
-      
-      // Skip le segment 'dashboard' car c'est déjà l'accueil
-      if (segment === 'dashboard' && segments.length === 1) {
-        return
-      }
       
       // Obtenir le label à partir de la configuration ou utiliser le segment
       const label = ROUTE_LABELS[segment] || segment.charAt(0).toUpperCase() + segment.slice(1)
@@ -100,8 +102,8 @@ export default function Breadcrumb({ items, className = '' }: BreadcrumbProps) {
   // Priorité : items en props > breadcrumbs du contexte > génération automatique
   const breadcrumbItems = items || customBreadcrumbs || generateBreadcrumbItems()
 
-  // Ne pas afficher le breadcrumb s'il n'y a qu'un seul élément (page d'accueil)
-  if (breadcrumbItems.length <= 1) {
+  // Ne pas afficher le breadcrumb s'il n'y a aucun élément
+  if (breadcrumbItems.length === 0) {
     return null
   }
 

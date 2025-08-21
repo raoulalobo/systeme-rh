@@ -165,14 +165,6 @@ export default function DemandeCongeForm() {
             </div>
           </div>
           
-          {!solde.peutDemanderConges && (
-            <div className="mt-3 p-3 bg-red-50 border border-red-200 rounded-md">
-              <p className="text-sm text-red-800">
-                ⚠️ Impossible de demander des congés : {solde.retardsRecents} retard(s) dans les 30 derniers jours.
-                Une assiduité parfaite est requise.
-              </p>
-            </div>
-          )}
         </div>
       )}
 
@@ -286,7 +278,7 @@ export default function DemandeCongeForm() {
         <div className="flex justify-end pt-4">
           <button
             type="submit"
-            disabled={loading || !solde?.peutDemanderConges || (joursCalcules > 0 && solde && joursCalcules > solde.joursRestants)}
+            disabled={loading || (joursCalcules > 0 && solde && joursCalcules > solde.joursRestants)}
             className="px-6 py-2 bg-blue-600 text-white font-medium rounded-md shadow-sm hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
           >
             {loading ? 'Soumission...' : 'Soumettre la demande'}
