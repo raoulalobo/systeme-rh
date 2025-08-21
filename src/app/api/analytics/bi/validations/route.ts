@@ -206,9 +206,6 @@ async function analyserValidationsConges(userId: string, userRole: string, equip
       },
       valideParManager: {
         select: { name: true }
-      },
-      valideParRH: {
-        select: { name: true }
       }
     },
     orderBy: {
