@@ -318,8 +318,8 @@ async function calculerSoldesParEquipe(whereConditions: any, userId: string, use
     const joursConsommes = employe.conges.reduce((sum, conge) => sum + conge.nbJours, 0)
     acc[equipe].joursConsommes += joursConsommes
     
-    // Estimation : 25 jours CP + 10 RTT = 35 jours par an en moyenne
-    const droitEstime = 35
+    // Estimation : 24 jours de congés payés par an selon les règles de l'entreprise
+    const droitEstime = 24
     acc[equipe].estimationSoldeRestant += Math.max(0, droitEstime - joursConsommes)
     
     return acc
