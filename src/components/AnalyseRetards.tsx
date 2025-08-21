@@ -141,9 +141,9 @@ export default function AnalyseRetards({ periode, equipe }: AnalyseRetardsProps)
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 print:space-y-4">
       {/* Métriques globales */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 print:hidden">
         <div className="bg-red-50 p-4 rounded-lg">
           <h3 className="text-sm font-medium text-gray-800">Taux de retard global</h3>
           <p className="text-2xl font-bold text-red-600">{donnees.global.tauxRetardGlobal}%</p>
@@ -162,7 +162,7 @@ export default function AnalyseRetards({ periode, equipe }: AnalyseRetardsProps)
       </div>
 
       {/* Navigation par onglets */}
-      <div className="bg-white shadow rounded-lg">
+      <div className="bg-white shadow rounded-lg print:hidden">
         <div className="border-b border-gray-200">
           <nav className="-mb-px flex">
             {[
@@ -189,14 +189,14 @@ export default function AnalyseRetards({ periode, equipe }: AnalyseRetardsProps)
           </nav>
         </div>
 
-        <div className="p-6">
+        <div className="p-6 print:p-0">
           {/* Onglet Distribution */}
           {activeTab === 'distribution' && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="space-y-6 print:space-y-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 print:grid-cols-1 print:gap-4">
                 {/* Distribution par tranche horaire */}
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Distribution des retards par tranche</h3>
+                <div className="print:mb-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4 print:text-base print:mb-2">Distribution des retards par tranche</h3>
                   <ResponsiveContainer width="100%" height={300}>
                     <BarChart data={donnees.distributionRetards}>
                       <CartesianGrid strokeDasharray="3 3" />
@@ -222,8 +222,8 @@ export default function AnalyseRetards({ periode, equipe }: AnalyseRetardsProps)
                 </div>
 
                 {/* Patterns par jour de la semaine */}
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Retards par jour de la semaine</h3>
+                <div className="print:mb-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4 print:text-base print:mb-2">Retards par jour de la semaine</h3>
                   <ResponsiveContainer width="100%" height={300}>
                     <BarChart data={donnees.patternsRetards}>
                       <CartesianGrid strokeDasharray="3 3" />

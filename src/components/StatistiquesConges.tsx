@@ -149,9 +149,9 @@ export default function StatistiquesConges({ periode, equipe }: StatistiquesCong
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 print:space-y-4">
       {/* Métriques globales */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 print:hidden">
         <div className="bg-blue-50 p-4 rounded-lg">
           <h3 className="text-sm font-medium text-gray-800">Total congés</h3>
           <p className="text-2xl font-bold text-blue-600">{donnees.global.totalConges}</p>
@@ -171,7 +171,7 @@ export default function StatistiquesConges({ periode, equipe }: StatistiquesCong
       </div>
 
       {/* Navigation par onglets */}
-      <div className="bg-white shadow rounded-lg">
+      <div className="bg-white shadow rounded-lg print:hidden">
         <div className="border-b border-gray-200">
           <nav className="-mb-px flex">
             {[
@@ -198,14 +198,14 @@ export default function StatistiquesConges({ periode, equipe }: StatistiquesCong
           </nav>
         </div>
 
-        <div className="p-6">
+        <div className="p-6 print:p-0">
           {/* Onglet Utilisation par type */}
           {activeTab === 'utilisation' && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="space-y-6 print:space-y-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 print:grid-cols-1 print:gap-4">
                 {/* Graphique en secteurs */}
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Répartition par type de congé</h3>
+                <div className="print:mb-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4 print:text-base print:mb-2">Répartition par type de congé</h3>
                   <ResponsiveContainer width="100%" height={300}>
                     <PieChart>
                       <Pie

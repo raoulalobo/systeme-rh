@@ -57,7 +57,7 @@ export default function BusinessIntelligencePage() {
     <DashboardLayout>
       <div className="space-y-6">
         {/* En-tête avec filtres globaux */}
-        <div className="bg-white shadow rounded-lg p-6">
+        <div className="bg-white shadow rounded-lg p-6 print:hidden">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
               <h1 className="text-2xl font-semibold text-gray-900">
@@ -126,7 +126,7 @@ export default function BusinessIntelligencePage() {
         </div>
 
         {/* Navigation par sections */}
-        <div className="bg-white shadow rounded-lg">
+        <div className="bg-white shadow rounded-lg print:hidden">
           <div className="border-b border-gray-200">
             <nav className="-mb-px flex overflow-x-auto">
               {[
@@ -159,9 +159,9 @@ export default function BusinessIntelligencePage() {
         <div className="min-h-[600px]">
           {activeSection === 'presence' && (
             <div>
-              <div className="mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">📊 Analyses Présence/Absence</h2>
-                <p className="text-sm text-gray-700">
+              <div className="mb-4 print:mb-2">
+                <h2 className="text-xl font-semibold text-gray-900 print:text-lg print:mb-4">📊 Analyses Présence/Absence</h2>
+                <p className="text-sm text-gray-700 print:hidden">
                   Taux de présence par équipe, évolution des absences et patterns hebdomadaires
                 </p>
               </div>
@@ -171,9 +171,9 @@ export default function BusinessIntelligencePage() {
 
           {activeSection === 'retards' && (
             <div>
-              <div className="mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">⏰ Analyses des Retards</h2>
-                <p className="text-sm text-gray-700">
+              <div className="mb-4 print:mb-2">
+                <h2 className="text-xl font-semibold text-gray-900 print:text-lg print:mb-4">⏰ Analyses des Retards</h2>
+                <p className="text-sm text-gray-700 print:hidden">
                   Distribution des retards, classement de ponctualité et évolution temporelle
                 </p>
               </div>
@@ -183,9 +183,9 @@ export default function BusinessIntelligencePage() {
 
           {activeSection === 'conges' && (
             <div>
-              <div className="mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">🏖️ Statistiques des Congés</h2>
-                <p className="text-sm text-gray-700">
+              <div className="mb-4 print:mb-2">
+                <h2 className="text-xl font-semibold text-gray-900 print:text-lg print:mb-4">🏖️ Statistiques des Congés</h2>
+                <p className="text-sm text-gray-700 print:hidden">
                   Utilisation par type, saisonnalité, soldes par équipe et planning prévisionnel
                 </p>
               </div>
@@ -195,9 +195,9 @@ export default function BusinessIntelligencePage() {
 
           {activeSection === 'validations' && (
             <div>
-              <div className="mb-4">
-                <h2 className="text-xl font-semibold text-gray-900">⚡ Métriques des Validations</h2>
-                <p className="text-sm text-gray-700">
+              <div className="mb-4 print:mb-2">
+                <h2 className="text-xl font-semibold text-gray-900 print:text-lg print:mb-4">⚡ Métriques des Validations</h2>
+                <p className="text-sm text-gray-700 print:hidden">
                   Performance des processus, délais de traitement et efficacité des managers
                 </p>
               </div>
@@ -207,7 +207,7 @@ export default function BusinessIntelligencePage() {
         </div>
 
         {/* Footer avec informations */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 print:hidden">
           <div className="flex">
             <div className="flex-shrink-0">
               <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">

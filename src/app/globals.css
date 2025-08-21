@@ -92,3 +92,47 @@ body {
 .badge-gray {
   @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800;
 }
+
+/* Styles d'impression pour les exports PDF BI */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+  
+  @page {
+    size: A4;
+    margin: 1cm;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Optimisation des graphiques pour l'impression */
+  .recharts-wrapper {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  /* Optimisation des containers de graphiques */
+  .print\:page-break-inside-avoid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  /* Éviter les coupures de page dans les graphiques */
+  .print\:break-inside-avoid {
+    break-inside: avoid;
+  }
+  
+  /* Espacement optimisé pour A4 */
+  .print\:space-y-2 > * + * {
+    margin-top: 0.5rem;
+  }
+  
+  .print\:space-y-4 > * + * {
+    margin-top: 1rem;
+  }
+}

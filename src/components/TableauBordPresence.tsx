@@ -137,9 +137,9 @@ export default function TableauBordPresence({ periode, equipe }: TableauBordPres
   }))
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 print:space-y-4">
       {/* Métriques globales */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 print:hidden">
         <div className="bg-blue-50 p-4 rounded-lg">
           <h3 className="text-sm font-medium text-gray-800">Taux de présence global</h3>
           <p className="text-2xl font-bold text-blue-600">{donnees.global.tauxPresence}%</p>
@@ -162,10 +162,10 @@ export default function TableauBordPresence({ periode, equipe }: TableauBordPres
       </div>
 
       {/* Graphiques principaux */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 print:grid-cols-1 print:gap-4">
         {/* Taux de présence par équipe */}
-        <div className="bg-white p-6 rounded-lg shadow">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Taux de présence par équipe</h3>
+        <div className="bg-white p-6 rounded-lg shadow print:shadow-none print:p-2 print:mb-6 print:break-inside-avoid">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4 print:text-base print:mb-2">Taux de présence par équipe</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={donnees.equipesTotalPresences}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -197,8 +197,8 @@ export default function TableauBordPresence({ periode, equipe }: TableauBordPres
         </div>
 
         {/* Évolution des absences */}
-        <div className="bg-white p-6 rounded-lg shadow">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Évolution du taux de présence</h3>
+        <div className="bg-white p-6 rounded-lg shadow print:shadow-none print:p-2 print:mb-6 print:break-inside-avoid">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4 print:text-base print:mb-2">Évolution du taux de présence</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={donneesEvolution}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -230,10 +230,10 @@ export default function TableauBordPresence({ periode, equipe }: TableauBordPres
       </div>
 
       {/* Heatmap des présences par jour de la semaine */}
-      <div className="bg-white p-6 rounded-lg shadow">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Répartition des présences par jour</h3>
+      <div className="bg-white p-6 rounded-lg shadow print:shadow-none print:p-2 print:mb-6 print:break-inside-avoid">
+        <h3 className="text-lg font-semibold text-gray-900 mb-4 print:text-base print:mb-2">Répartition des présences par jour</h3>
         {/* Debug temporaire - à supprimer plus tard */}
-        <div className="mb-2 text-xs text-gray-600 bg-gray-100 p-2 rounded">
+        <div className="mb-2 text-xs text-gray-600 bg-gray-100 p-2 rounded print:hidden">
           Debug: {JSON.stringify(donnees.heatmapPresences)}
         </div>
         {donnees.heatmapPresences && donnees.heatmapPresences.length > 0 ? (
@@ -283,7 +283,7 @@ export default function TableauBordPresence({ periode, equipe }: TableauBordPres
       </div>
 
       {/* Tableau détaillé des équipes */}
-      <div className="bg-white shadow rounded-lg overflow-hidden">
+      <div className="bg-white shadow rounded-lg overflow-hidden print:hidden">
         <div className="px-6 py-4 border-b border-gray-200">
           <h3 className="text-lg font-semibold text-gray-900">Détail par équipe</h3>
         </div>
